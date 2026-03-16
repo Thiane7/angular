@@ -1,0 +1,56 @@
+<div class="rdv-container">
+    <div class="main-form card">
+        <h2>📅 Demander un Rendez-vous</h2>
+        <form [formGroup]="rdvForm" (ngSubmit)="submit()">
+            <div class="form-group">
+                <label>👤 Patient</label>
+                <select formControlName="patientId" [disabled]="true">
+                    <option [value]="rdvForm.get('patientId')?.value">Patient connecté</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Spécialité</label>
+                <select formControlName="specialite">
+                    <option value="">-- Sélectionnez une spécialité --</option>
+                    <option *ngFor="let spec of specialites" [value]="spec">{{ spec }}</option>
+                </select>
+            </div>
+
+            <div class="row">
+                <div class="form-group">
+                    <label>📅 Date du RV</label>
+                    <input type="date" formControlName="date">
+                </div>
+                <div class="form-group">
+                    <label>🕒 Heure du RV</label>
+                    <input type="time" formControlName="heure">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>📝 Motif de la Consultation</label>
+                <textarea formControlName="motif" placeholder="Décrivez le motif..."></textarea>
+            </div>
+
+            <div class="info-alert">
+                ⓘ Statut: Votre demande sera enregistrée avec le statut "En attente".
+            </div>
+
+            <div class="form-actions">
+                <button type="button" class="btn-secondary" (click)="annuler()">Annuler</button>
+                <button type="submit" class="btn-primary" [disabled]="rdvForm.invalid">Soumettre la Demande</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="side-info card">
+        <h3>💡 Aide</h3>
+        <p>Remplissez le formulaire pour demander un rendez-vous auprès d'un spécialiste.</p>
+        <ul>
+            <li>1. Sélectionnez un patient</li>
+            <li>2. Choisissez la spécialité</li>
+            <li>3. Définissez la date et l'heure</li>
+        </ul>
+    </div>
+</div>

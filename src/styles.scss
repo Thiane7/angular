@@ -1,1 +1,118 @@
-/* You can add global styles to this file, and also import other style files */
+/* Charte graphique basée sur vos captures */
+:root {
+  --blue-primary: #4e73df;
+  --green-success: #1cc88a;
+  --info-cyan: #36b9cc;
+  --red-danger: #e74a3b;
+  --yellow-warning: #f6c23e;
+  --gray-bg: #f8f9fc;
+  --dark-text: #5a5c69;
+  --border-radius: 8px;
+}
+
+body {
+  background-color: var(--gray-bg);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--dark-text);
+  margin: 0;
+}
+
+/* Structure des Cartes (Cards) */
+.card {
+  background: white;
+  border-radius: var(--border-radius);
+  border-left: 4px solid #e3e6f0; // Bordure par défaut
+  box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+/* Couleurs dynamiques pour les bordures (utilisées dans le Dashboard) */
+.blue {
+  border-left: 4px solid var(--blue-primary) !important;
+  color: var(--blue-primary);
+}
+
+.green {
+  border-left: 4px solid var(--green-success) !important;
+  color: var(--green-success);
+}
+
+.cyan {
+  border-left: 4px solid var(--info-cyan) !important;
+  color: var(--info-cyan);
+}
+
+.red {
+  border-left: 4px solid var(--red-danger) !important;
+  color: var(--red-danger);
+}
+
+/* Tableaux (Data Tables) */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: var(--border-radius);
+  overflow: hidden;
+
+  th {
+    background: #f8f9fc;
+    padding: 15px;
+    text-align: left;
+    border-bottom: 2px solid #e3e6f0;
+  }
+
+  td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #e3e6f0;
+  }
+}
+
+/* Badges de Statut */
+.badge {
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+
+  &.en-attente {
+    background: #fff3cd;
+    color: #856404;
+  }
+
+  &.acceptée {
+    background: #d4edda;
+    color: #155724;
+  }
+
+  &.refusée {
+    background: #f8d7da;
+    color: #721c24;
+  }
+}
+
+/* Boutons */
+.btn-primary {
+  background-color: var(--blue-primary);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+
+  &:hover {
+    opacity: 0.9;
+  }
+}
+
+/* Masquer les barres d'en-tête locales (top-header) pour éviter doublons
+   Nous gardons la barre secondaire globale dans app.component */
+.top-header {
+  display: none !important;
+}
+
+/* Espacement pour que le contenu ne colle pas à la barre secondaire */
+main {
+  margin-top: 12px;
+}

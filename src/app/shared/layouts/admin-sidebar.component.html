@@ -1,0 +1,29 @@
+<div class="sidebar">
+    <div class="logo">
+        <img src="assets/hospital-icon.png" width="30">
+        <span>GESTION RV</span>
+    </div>
+    <hr>
+
+    <!-- Affichage du secrétaire connecté -->
+    <div class="user-section" *ngIf="currentUser">
+        <button class="user-button" (click)="toggleUserMenu()">
+            <span class="user-icon">📋</span>
+            <span class="user-name">{{ currentUser.prenom }} {{ currentUser.nom }}</span>
+            <span class="dropdown-arrow" [class.open]="showUserMenu">▼</span>
+        </button>
+
+        <!-- Menu déroulant avec déconnexion -->
+        <div class="user-menu" *ngIf="showUserMenu">
+            <button class="logout-btn" (click)="logout()">🚪 Déconnexion</button>
+        </div>
+    </div>
+
+    <hr>
+
+    <nav>
+        <a routerLink="/admin/demandes" routerLinkActive="active">📋 Demandes</a>
+        <p class="nav-title">GESTION</p>
+        <a routerLink="/admin/statistiques" routerLinkActive="active">📊 Statistiques</a>
+    </nav>
+</div>

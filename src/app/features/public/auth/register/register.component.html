@@ -1,0 +1,115 @@
+<div class="page-wrapper">
+    <div class="top-header">
+        <div class="header-content">
+            <h1 class="app-title">🏥 Gestion RV Médicaux</h1>
+            <div class="nav-tabs">
+                <a routerLink="/public/register" class="nav-tab active">📝 Création Compte</a>
+                <a routerLink="/public/login" class="nav-tab">🔐 Se Connecter</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="auth-container">
+        <div class="left-bar"></div>
+        <div class="auth-card">
+            <img src="assets/logo.png" alt="Logo">
+            <p>Créer votre compte</p>
+            <h3>Système de Gestion de Rendez-vous Médicaux</h3>
+            <h1>S'enregistrer</h1>
+
+            <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+                <div class="error-alert" *ngIf="error">
+                    <span>⚠️ {{ error }}</span>
+                </div>
+
+                <div class="form-row">
+                    <div class="input-group">
+                        <label>Nom</label>
+                        <input type="text" formControlName="nom" placeholder="Entrez votre nom">
+                        <small
+                            *ngIf="registerForm.get('nom')?.invalid && (submitted || registerForm.get('nom')?.touched)">
+                            Nom requis (min. 2 caractères)
+                        </small>
+                    </div>
+                    <div class="input-group">
+                        <label>Prénom</label>
+                        <input type="text" formControlName="prenom" placeholder="Entrez votre prénom">
+                        <small
+                            *ngIf="registerForm.get('prenom')?.invalid && (submitted || registerForm.get('prenom')?.touched)">
+                            Prénom requis (min. 2 caractères)
+                        </small>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Email</label>
+                    <input type="email" formControlName="email" placeholder="Entrez votre email">
+                    <small
+                        *ngIf="registerForm.get('email')?.invalid && (submitted || registerForm.get('email')?.touched)">
+                        Email valide requis
+                    </small>
+                </div>
+
+                <div class="form-row">
+                    <div class="input-group">
+                        <label>Téléphone</label>
+                        <input type="tel" formControlName="phone" placeholder="Entrez votre téléphone">
+                        <small
+                            *ngIf="registerForm.get('phone')?.invalid && (submitted || registerForm.get('phone')?.touched)">
+                            Téléphone invalide
+                        </small>
+                    </div>
+                    <div class="input-group">
+                        <label>Date de Naissance</label>
+                        <input type="date" formControlName="dateNaissance">
+                        <small
+                            *ngIf="registerForm.get('dateNaissance')?.invalid && (submitted || registerForm.get('dateNaissance')?.touched)">
+                            Date requise
+                        </small>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="input-group">
+                        <label>Mot de passe</label>
+                        <input type="password" formControlName="password" placeholder="Min. 6 caractères">
+                        <small
+                            *ngIf="registerForm.get('password')?.invalid && (submitted || registerForm.get('password')?.touched)">
+                            Mot de passe requis (min. 6 caractères)
+                        </small>
+                    </div>
+                    <div class="input-group">
+                        <label>Confirmer Mot de passe</label>
+                        <input type="password" formControlName="confirmPassword"
+                            placeholder="Confirmez votre mot de passe">
+                        <small
+                            *ngIf="registerForm.get('confirmPassword')?.invalid && (submitted || registerForm.get('confirmPassword')?.touched)">
+                            Confirmation requise
+                        </small>
+                    </div>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="acceptTerms" formControlName="acceptTerms">
+                    <label for="acceptTerms">
+                        J'accepte les <a href="#">conditions d'utilisation</a> et la <a href="#">politique de
+                            confidentialité</a>
+                    </label>
+                    <small
+                        *ngIf="registerForm.get('acceptTerms')?.invalid && (submitted || registerForm.get('acceptTerms')?.touched)">
+                        Vous devez accepter les conditions
+                    </small>
+                </div>
+
+                <button type="submit" [disabled]="loading">
+                    <span *ngIf="!loading">Créer mon compte</span>
+                    <span *ngIf="loading">Enregistrement en cours...</span>
+                </button>
+            </form>
+
+            <div class="signup-link">
+                Vous avez déjà un compte? <a routerLink="/public/login">Se connecter</a>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,191 @@
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.page-header h2 {
+    margin: 0;
+    color: #333;
+    font-size: 24px;
+}
+
+.btn-new {
+    padding: 10px 20px;
+    background-color: #3b82f6;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.3s ease;
+}
+
+.btn-new:hover {
+    background-color: #2563eb;
+}
+
+.filter-bar {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+    padding: 15px;
+}
+
+.filter {
+    flex: 1;
+}
+
+.filter label {
+    display: block;
+    margin-bottom: 5px;
+    color: #666;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.filter select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.data-table thead {
+    background-color: #f3f4f6;
+    border-bottom: 2px solid #e5e7eb;
+}
+
+.data-table th {
+    padding: 15px;
+    text-align: left;
+    font-weight: 600;
+    color: #374151;
+}
+
+.data-table td {
+    padding: 15px;
+    border-bottom: 1px solid #e5e7eb;
+    color: #6b7280;
+}
+
+.data-table tbody tr:hover {
+    background-color: #f9fafb;
+}
+
+.data-table strong {
+    color: #111827;
+}
+
+.data-table small {
+    font-size: 12px;
+    color: #9ca3af;
+}
+
+.badge {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.badge.en-attente {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.badge.accepté {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.badge.confirmé {
+    background-color: #dbeafe;
+    color: #0c4a6e;
+}
+
+.badge.réalisé {
+    background-color: #d1fae5;
+    color: #065f46;
+}
+
+.badge.annulé {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+.btn-icon {
+    padding: 6px 12px;
+    margin-right: 5px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: background-color 0.3s ease;
+}
+
+.btn-icon.view {
+    background-color: #e0f2fe;
+    color: #0369a1;
+}
+
+.btn-icon.view:hover {
+    background-color: #bae6fd;
+}
+
+.btn-icon.cancel {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+.btn-icon.cancel:hover {
+    background-color: #fecaca;
+}
+
+.card {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Pagination styles */
+.pagination-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.pagination-controls button {
+    padding: 6px 10px;
+    border: 1px solid #e5e7eb;
+    background: white;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.pagination-controls button[disabled] {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.pagination-controls .pages button {
+    min-width: 36px;
+}
+
+.pagination-controls .pages button.active {
+    background: #3b82f6;
+    color: white;
+    border-color: #2563eb;
+}

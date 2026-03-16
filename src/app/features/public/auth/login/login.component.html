@@ -1,0 +1,66 @@
+<div class="page-wrapper">
+    <div class="top-header">
+        <div class="header-content">
+            <h1 class="app-title">🏥 Gestion RV Médicaux</h1>
+            <div class="nav-tabs">
+                <a routerLink="/public/register" class="nav-tab">📝 Création Compte</a>
+                <a routerLink="/public/login" class="nav-tab active">🔐 Se Connecter</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="auth-container">
+        <div class="left-bar"></div>
+        <div class="auth-card">
+            <img src="assets/logo.png" alt="Logo">
+            <p>Bienvenue sur</p>
+            <h3>Système de Gestion de Rendez-vous Médicaux</h3>
+            <h1>Se connecter</h1>
+
+            <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+                <div class="error-alert" *ngIf="error">
+                    <span>⚠️ {{ error }}</span>
+                </div>
+
+                <div class="input-group">
+                    <label>Connectez-vous en tant que</label>
+                    <select formControlName="role">
+                        <option value="patient">👤 Patient</option>
+                        <option value="medecin">👨‍⚕️ Médecin</option>
+                        <option value="secretaire">📋 Secrétaire</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Email</label>
+                    <input type="email" formControlName="login" placeholder="Entrez votre email">
+                    <small *ngIf="loginForm.get('login')?.invalid && (submitted || loginForm.get('login')?.touched)">
+                        Email valide requis
+                    </small>
+                </div>
+
+                <div class="input-group">
+                    <label>Mot de passe</label>
+                    <input type="password" formControlName="password" placeholder="Entrez votre mot de passe">
+                    <small
+                        *ngIf="loginForm.get('password')?.invalid && (submitted || loginForm.get('password')?.touched)">
+                        Mot de passe requis (min. 6 caractères)
+                    </small>
+                </div>
+
+                <div class="forgot-password">
+                    <a href="#">Mot de passe oublié?</a>
+                </div>
+
+                <button type="submit" [disabled]="loading">
+                    <span *ngIf="!loading">Se connecter</span>
+                    <span *ngIf="loading">Connexion en cours...</span>
+                </button>
+            </form>
+
+            <div class="signup-link">
+                S'enregistrer <a routerLink="/public/register">ici</a>
+            </div>
+        </div>
+    </div>
+</div>

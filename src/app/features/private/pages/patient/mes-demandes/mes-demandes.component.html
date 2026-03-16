@@ -1,0 +1,54 @@
+<div class="page-header">
+  <h2><i class="icon-list"></i> Mes Demandes de RV</h2>
+  <button class="btn-new" (click)="novaelleDemande()">⊕ Nouvelle Demande</button>
+</div>
+
+<div class="filter-bar card">
+  <div class="filter">
+    <label>Filtrer par statut</label>
+    <select [(ngModel)]="filtreStatut" (change)="onFiltreStatutChange($event)">
+      <option value="">Tous les statuts</option>
+      <option *ngFor="let statut of statuts" [value]="statut">{{ statut }}</option>
+    </select>
+  </div>
+  <div class="filter">
+    <label>Filtrer par spécialité</label>
+    <select [(ngModel)]="filtreSpecialite" (change)="onFiltreSpecialiteChange($event)">
+      <option value="">Toutes les spécialités</option>
+      <option *ngFor="let specialite of specialites" [value]="specialite">{{ specialite }}</option>
+    </select>
+  </div>
+</div>
+
+<table class="data-table">
+  <thead>
+    <tr>
+      <th>Spécialité</th>
+      <th>📅 Date Demandée</th>
+      <th>🕒 Heure</th>
+      <th>ⓘ Statut</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let d of paginatedDemandes">
+      <td>{{d.specialite}}</td>
+      <td>{{d.date}}</td>
+      <td>{{d.heure}}</td>
+      <td><span class="badge" [ngClass]="d.statut.toLowerCase().replace(' ', '-')">{{d.statut}}</span></td>
+      <td>
+        <button class="btn-icon view">👁 Voir</button>
+        <button class="btn-icon cancel">🚫 Annuler</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- Pagination Controls -->
+<div class="pagination-controls" *ngIf="demandesFiltrees.length > pageSize">
+  <button (click)="prevPage()" [disabled]="currentPage===1">Précédent</button>
+  <span class="pages">
+    <button *ngFor="let p of pages" (click)="goToPage(p)" [class.active]="currentPage === p">{{ p }}</button>
+  </span>
+  <button (click)="nextPage()" [disabled]="currentPage===totalPages">Suivant</button>
+</div>
